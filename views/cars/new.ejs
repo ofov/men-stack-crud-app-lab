@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add a Car</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('../partials/nav') %>
+  
+  <div class="container">
+    <h1>Add a Car</h1>
+    <form action="/cars" method="POST">
+      
+      <label for="name">Car name:</label>
+      <input type="text" name="name" id="name" required>
+
+      <label for="brand">Brand:</label>
+      <input type="text" name="brand" id="brand" required>
+
+      <label for="color">Color:</label>
+      <input type="text" name="color" id="color" required>
+
+      <label for="year">Year:</label>
+      <input type="number" name="year" id="year" required>
+            <label for="price">Price:</label>
+      <input type="number" name="price" id="price" required>
+
+      <label for="image">Image URL:</label>
+      <input type="url" name="image" id="image">
+
+      <button type="submit" class="btn btn-success">Add Car</button>
+    </form>
+  </div>
+</body>
+</html>

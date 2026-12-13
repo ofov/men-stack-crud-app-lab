@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit a Car</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('../partials/nav') %>
+  
+  <div class="container form-container">
+    <h1>Edit a Car</h1>
+    
+    <form action="/cars/<%= car._id %>?_method=PUT" method="POST">
+      
+      <label for="name">Car name:</label>
+      <input type="text" name="name" id="name" value="<%= car.name %>" required>
+
+      <label for="brand">Brand:</label>
+      <input type="text" name="brand" id="brand" value="<%= car.brand %>" required>
+
+      <label for="model">Color::</label>
+      <input type="text" name="color" id="model" value="<%= car.color %>" required>
+
+      <label for="year">Year:</label>
+      <input type="number" name="year" id="year" value="<%= car.year %>" required>
+
+      <label for="image">Image URL:</label>
+      <input type="url" name="image" id="image" value="<%= car.image || '' %>">
+
+      <button type="submit">Update Car</button>
+    </form>
+  </div>
+</body>
+</html>

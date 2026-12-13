@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALL Cars</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('../partials/nav.ejs') %>
+
+  <h1>Cars</h1>
+  
+  <% if (cars.length === 0) { %>
+    <p>No cars currently. <a href="/cars/new">Add your first car</a></p>
+  <% } %>
+
+  <div class="car-grid"> 
+    <% cars.forEach(c => { %>
+      <article class="car-card">
+        <h2>
+          <a href="/cars/<%= c._id %>"><%= c.name %></a>
+        </h2>
+        <img src="<%= c.image %>" alt="<%= c.name %>" class="car-img-index">
+        <p class="car-price">$<%= c.price %></p>
+        <p class="car-brand"><strong>Brand:</strong> <%= c.brand %></p>
+        <p class="car-color"><strong>Color:</strong> <%= c.color %></p>
+        <p class="car-year"><strong>Year:</strong> <%= c.year %></p>
+      </article>
+    <% }) %>
+  </div>
+
+</body>
+</html>
